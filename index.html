@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=1100">
-    <title>Mealhippo | Preview</title>
+    <title>Mealhippo </title>
     <meta name="description" content="mealhippo offers curated hospitality experiences that connect passionate hosts with community-minded attendees.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Marcellus&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,12 +14,18 @@
             --dark: #3e362e;
             --light: #000000;
             --accent: #ffd166;
+            --accent-soft: #ffe08a;
             --text: #333333;
             --other: #fffdd0;
             --some: #ffffff;
             --card-bg: #1a1a1a;
+            --card-bg-lifted: #161616;
             --dark-amethyst: #32174d;
             --brand-forest: #556b2f;
+            --brand-forest-deep: #1f2812;
+            --heading-warm: #f4f1ea;
+            --body-warm: #cfd6c4;
+            --sage: #a8c48a;
             --font-display: 'Marcellus', 'Playfair Display', Georgia, serif;
             --font-body: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
             --card-w: 260px;
@@ -32,7 +38,7 @@
 
         body {
             font-family: var(--font-body);
-            color: #ffffff;
+            color: var(--heading-warm);
             background-color: var(--light);
             line-height: 1.6;
             overflow-x: hidden;
@@ -47,13 +53,14 @@
             font-family: var(--font-display);
             font-weight: 400;
             letter-spacing: 0.01em;
+            color: var(--heading-warm);
         }
 
         h1, h2, h3 { text-wrap: balance; }
 
         ::selection {
             background: var(--accent);
-            color: var(--brand-forest);
+            color: var(--brand-forest-deep);
         }
 
         :focus-visible {
@@ -109,11 +116,11 @@
             text-decoration: none;
             color: #fff;
             font-family: var(--font-body);
-            font-weight: 800;
-            font-size: 1.35rem;
+            font-weight: 700;
+            font-size: 1.1rem;
             line-height: 1.2;
             display: block;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.05em;
             transition: color 0.3s ease;
         }
 
@@ -123,21 +130,28 @@
             background-color: var(--accent);
             color: var(--primary);
             padding: 0.35rem 0.9rem;
-            border-radius: 4px;
-            font-weight: 800;
-            font-size: 1.05rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
             text-transform: uppercase;
             letter-spacing: 0.09em;
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+        }
+
+        #nav-links .nav-cta:hover {
+            background-color: var(--accent-soft);
+            color: var(--brand-forest-deep);
+            transform: translateY(-1px);
         }
 
         /* Buttons */
         .btn {
             display: inline-block;
             padding: 14px 32px;
-            border-radius: 30px;
+            border-radius: 999px;
             text-decoration: none;
             font-family: var(--font-body);
-            font-weight: 700;
+            font-weight: 600;
             transition: all 0.3s ease;
             cursor: pointer;
             border: none;
@@ -177,6 +191,7 @@
             border: 0;
         }
 
+
         /* ===== HERO - SOLE IMAGE ONLY, FITTED TO 1100 VIEWPORT ===== */
         section.hero {
             position: relative;
@@ -198,6 +213,8 @@
             object-fit: contain;
             object-position: center top;
         }
+
+        
 
         /* ===== ROTATING CARDS ===== */
         .rotating-cards {
@@ -241,7 +258,7 @@
             height: var(--card-h);
             transform-style: preserve-3d;
             transform: rotateY(0deg);
-            animation: ringSpin 26s linear infinite;
+            animation: ringSpin 34s linear infinite;
             will-change: transform;
             z-index: 1;
         }
@@ -270,15 +287,17 @@
             background: #1e2a12;
             border: 1px solid rgba(255, 209, 102, 0.28);
             box-shadow: 0 22px 45px rgba(0, 0, 0, 0.6);
+            filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.45));
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
             transform: rotateY(calc(var(--i) * 60deg)) translateZ(var(--ring-radius));
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
         }
 
         .rot-card:hover {
             border-color: var(--accent);
             box-shadow: 0 22px 55px rgba(255, 209, 102, 0.28);
+            filter: drop-shadow(0 18px 24px rgba(255, 209, 102, 0.18));
         }
 
         .rot-card img {
@@ -302,16 +321,16 @@
             font-family: var(--font-display);
             font-size: 1.60rem;
             font-weight: 400;
-            letter-spacing: 0.02em;
+            letter-spacing: 0.04em;
             line-height: 1.15;
             color: var(--accent);
         }
 
         .rot-card-body p {
             font-family: var(--font-body);
-            font-size: 1.45rem;
-            font-weight: 600;
-            line-height: 1.45;
+            font-size: 1.40rem;
+            font-weight: 500;
+            line-height: 1.5;
             color: #d6ddcc;
         }
 
@@ -321,7 +340,7 @@
             font-size: 0.95rem;
             letter-spacing: 0.18em;
             text-transform: uppercase;
-            color: #a8c48a;
+            color: var(--sage);
             font-weight: 700;
         }
 
@@ -352,7 +371,7 @@
             .card-ring { animation: none; transform: rotateY(-20deg); }
         }
 
-        /* Clients / Portfolio - ONLY THIS PARAGRAPH INCREASED */
+        /* Clients / Portfolio */
         .clients { padding: 60px 0; background-color: var(--light); }
 
         .section-title { text-align: center; margin-bottom: 55px; position: relative; }
@@ -400,14 +419,14 @@
 
         .clients .service-content p {
             font-family: var(--font-body);
-            font-size: 2.20rem;
-            font-weight: 700;
-            line-height: 1.50;
+            font-size: 2.05rem;
+            font-weight: 500;
+            line-height: 1.6;
             letter-spacing: 0.005em;
-            color: #d6ddcc;
+            color: var(--body-warm);
         }
 
-        /* What We Do - UNTOUCHED */
+        /* What We Do */
         .what-we-do { padding: 100px 0; background: #1a1a1a; }
 
         .services {
@@ -422,7 +441,7 @@
             border-radius: 15px;
             overflow: hidden;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
             height: 100%;
             border: 1px solid #333;
         }
@@ -458,16 +477,16 @@
         .service-content p {
             color: #ddd;
             font-family: var(--font-body);
-            font-size: 1.55rem;
-            font-weight: 600;
-            line-height: 1.55;
+            font-size: 1.50rem;
+            font-weight: 500;
+            line-height: 1.6;
         }
 
-        /* How It Works - UNTOUCHED */
+        /* How It Works */
         .how-it-works {
-            padding: 100px 0;
+            padding: 110px 0;
             background-color: var(--dark);
-            color: white;
+            color: var(--heading-warm);
             position: relative;
             overflow: hidden;
         }
@@ -501,7 +520,7 @@
             min-width: 250px;
             max-width: 320px;
             border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: transform 0.3s ease;
+            transition: transform 0.3s ease, border-color 0.3s ease;
         }
 
         .step-card:hover { transform: translateY(-10px); border-color: var(--accent); }
@@ -527,18 +546,18 @@
             font-weight: 400;
             letter-spacing: 0.02em;
             line-height: 1.15;
-            color: #fff;
+            color: var(--heading-warm);
         }
 
         .step-card p {
             color: #ddd;
             font-family: var(--font-body);
-            font-size: 1.50rem;
-            font-weight: 600;
-            line-height: 1.55;
+            font-size: 1.40rem;
+            font-weight: 500;
+            line-height: 1.6;
         }
 
-        /* Why Us - UNTOUCHED */
+        /* Why Us */
         .why-us { padding: 100px 0; background-color: #000000; }
 
         .advantages {
@@ -551,11 +570,11 @@
         .advantage-card {
             text-align: center;
             padding: 40px 25px;
-            background-color: var(--card-bg);
+            background-color: var(--card-bg-lifted);
             border-radius: 15px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
             transition: all 0.3s ease;
-            border: 1px solid #333;
+            border: 1px solid #2a2a2a;
         }
 
         .advantage-card:hover {
@@ -579,16 +598,16 @@
         .advantage-card p {
             color: #ddd;
             font-family: var(--font-body);
-            font-size: 1.50rem;
-            font-weight: 600;
-            line-height: 1.55;
+            font-size: 1.40rem;
+            font-weight: 500;
+            line-height: 1.6;
         }
 
-        /* CTA - ONLY THIS PARAGRAPH INCREASED */
+        /* CTA */
         .cta {
             padding: 120px 0;
-            background: linear-gradient(135deg, var(--brand-forest) 0%, #2c3718 100%);
-            color: white;
+            background: linear-gradient(135deg, #5e7a35 0%, var(--brand-forest-deep) 100%);
+            color: var(--heading-warm);
             text-align: center;
             position: relative;
             overflow: hidden;
@@ -613,40 +632,42 @@
             line-height: 1.15;
             margin-bottom: 18px;
             position: relative;
+            color: var(--heading-warm);
         }
 
         .cta p {
             font-family: var(--font-body);
-            font-size: 2.10rem;
-            font-weight: 700;
-            line-height: 1.50;
+            font-size: 1.95rem;
+            font-weight: 500;
+            line-height: 1.6;
             letter-spacing: 0.005em;
             max-width: 850px;
             margin: 0 auto 40px;
-            opacity: 0.92;
+            opacity: 0.94;
             position: relative;
+            color: var(--body-warm);
         }
 
         .cta-btns { display: flex; justify-content: center; gap: 20px; margin-top: 30px; position: relative; flex-wrap: wrap; }
 
-        .cta-btns .btn { letter-spacing: 0.04em; font-weight: 700; }
+        .cta-btns .btn { letter-spacing: 0.04em; font-weight: 600; }
 
-        .btn-light { background-color: var(--accent); color: #22300f; }
+        .btn-light { background-color: var(--accent); color: var(--brand-forest-deep); }
         .btn-light:hover {
-            background-color: #ffffff;
+            background-color: var(--accent-soft);
             transform: translateY(-3px);
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
         }
 
-        .btn-outline-light { background-color: transparent; border: 2px solid white; color: white; }
+        .btn-outline-light { background-color: transparent; border: 2px solid var(--heading-warm); color: var(--heading-warm); }
         .btn-outline-light:hover {
-            background-color: #ffffff;
-            color: #22300f;
+            background-color: var(--heading-warm);
+            color: var(--brand-forest-deep);
             transform: translateY(-3px);
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
         }
 
-        /* Footer - UNTOUCHED */
+        /* Footer */
         footer {
             background-color: var(--dark);
             color: rgba(255, 255, 255, 0.7);
@@ -669,7 +690,7 @@
             font-family: var(--font-display);
             font-size: 1.9rem;
             font-weight: 400;
-            color: white;
+            color: var(--heading-warm);
             margin-bottom: 20px;
             display: inline-block;
             letter-spacing: 0.04em;
@@ -685,11 +706,11 @@
 
         footer h3 {
             font-family: var(--font-body);
-            font-size: 1.35rem;
+            font-size: 1.30rem;
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: var(--accent);
+            color: var(--other);
             margin-bottom: 18px;
         }
 
@@ -698,9 +719,9 @@
         footer .footer-links a,
         footer .contact-info span {
             font-family: var(--font-body);
-            font-size: 1.45rem;
-            font-weight: 600;
-            line-height: 1.6;
+            font-size: 1.35rem;
+            font-weight: 500;
+            line-height: 1.65;
             color: rgba(255, 255, 255, 0.75);
         }
 
@@ -725,8 +746,8 @@
 
         .copyright p {
             font-family: var(--font-body);
-            font-size: 1.25rem;
-            font-weight: 600;
+            font-size: 1.20rem;
+            font-weight: 500;
             letter-spacing: 0.03em;
             color: #a3ad97;
         }
@@ -758,17 +779,15 @@
             access to curated spaces for business dinners, social hubs,
             experiential learning, and community events.
         </p>
-        <img src="https://i.ibb.co/hFXbFmVz/IMG-20261108-WA7831.jpg" alt="mealhippo hero" class="hero-img" decoding="async">
+        
+        <img  src="https://i.ibb.co/Q3FsBg2B/IMG-20261114-WA8182.jpg" alt="IMG 20261114 WA8182"  class="hero-img" decoding="async" >
     </section>
 
     <section class="rotating-cards" aria-label="Featured experiences">
         <div class="ring-stage">
             <div class="card-ring">
-            </article>
-                <article class="rot-card" style="--i:0">  
-                    
+                <article class="rot-card" style="--i:0">
                     <img src="https://i.ibb.co/4ggw4zXs/IMG-20261113-WA9827.jpg" alt="IMG 20261113 WA9827" loading="lazy">
-                    
                     <div class="rot-card-body">
                         <h3>Business dinners</h3>
                         <p>These dinners help coordinate mutual business relationships.</p>
@@ -776,18 +795,15 @@
                     </div>
                 </article>
                 <article class="rot-card" style="--i:1">
-
                     <img src="https://i.ibb.co/bj83hm6x/IMG-91784ce1-ed06-4152-a383-26267f65ba37.jpg" alt="IMG 91784ce1 ed06 4152 a383 26267f65ba37" loading="lazy">
-                    
                     <div class="rot-card-body">
-                        <h3> Networking blitz </h3>
+                        <h3>Networking blitz</h3>
                         <p>Experiential arrangements to keep you dialed in to community.</p>
                         <span class="rot-card-tag">City &middot; Evening</span>
                     </div>
                 </article>
                 <article class="rot-card" style="--i:2">
-
-                    <img src="https://i.ibb.co/kVxwnHfL/pexels-alejandra-montenegro-1146787-18279964.jpg" alt="pexels alejandra montenegro 1146787 18279964" l
+                    <img src="https://i.ibb.co/kVxwnHfL/pexels-alejandra-montenegro-1146787-18279964.jpg" alt="pexels alejandra montenegro 1146787 18279964" loading="lazy">
                     <div class="rot-card-body">
                         <h3>Experiential Learning</h3>
                         <p>Discover new things, engage with the builders of tomorrow; find hosts and attendees intent on showing and sharing knowledge.</p>
@@ -796,29 +812,25 @@
                 </article>
                 <article class="rot-card" style="--i:3">
                     <img src="https://i.ibb.co/gLyLxD14/sincerely-media-d-Gx-Oge-XAXm8-unsplash.jpg" alt="sincerely media d Gx Oge XAXm8 unsplash" loading="lazy">
-                    
                     <div class="rot-card-body">
-                  <h3> Parent-con </h3>
-                        <p> Moving together in the art of raising better citizens.</p>
+                        <h3>Parent-con</h3>
+                        <p>Moving together in the art of raising better citizens.</p>
                         <span class="rot-card-tag">Daylight &middot; Family</span>
                     </div>
                 </article>
                 <article class="rot-card" style="--i:4">
-
                     <img src="https://i.ibb.co/Mx2VT7S5/IMG-58199f35-b680-4957-8493-7f10c2e820f9.jpg" alt="IMG 58199f35 b680 4957 8493 7f10c2e820f9" loading="lazy">
                     <div class="rot-card-body">
-                        <h3> Social hub </h3>
-                        <p> Interactive spaces to interest you on the human and natural environmentre digital tokens a.</p>
+                        <h3>Social hub</h3>
+                        <p>Interactive spaces to interest you in the human and natural environment.</p>
                         <span class="rot-card-tag">Intimate &middot; Tasting</span>
                     </div>
                 </article>
                 <article class="rot-card" style="--i:5">
-
-                    <img src="https://i.ibb.co/Pv6WKpR9/IMG-20261113-WA0068.jpg" alt="IMG 20261113 WA0068" loading = "lazy">
-                    
+                    <img src="https://i.ibb.co/Pv6WKpR9/IMG-20261113-WA0068.jpg" alt="IMG 20261113 WA0068" loading="lazy">
                     <div class="rot-card-body">
-                        <h3> mealcards </h3>
-                        <p> Finding creative ways to keep connecting together </p>
+                        <h3>mealcards</h3>
+                        <p>Finding creative ways to keep connecting together</p>
                         <span class="rot-card-tag">Weekend &middot; Social</span>
                     </div>
                 </article>
@@ -1041,4 +1053,4 @@
         });
     </script>
 </body>
-  </html>
+                        </html>
